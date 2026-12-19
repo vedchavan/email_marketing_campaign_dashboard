@@ -4,7 +4,7 @@ An end-to-end marketing analytics project using **PostgreSQL** for data modeling
 
 ## Dashboard Preview
 
-![Email Marketing Campaign Performance Dashboard](Screenshot/dashboard.png)
+![Email Marketing Campaign Performance Dashboard](Screenshot/dashboard.jpg)
 
 > *Update `Screenshot/dashboard.png` above to match the exact filename inside your `Screenshot/` folder.*
 
