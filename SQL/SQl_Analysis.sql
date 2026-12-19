@@ -61,7 +61,7 @@ GROUP BY
 )
 SELECT campaign_type,subject_line_style,open_rate_pct
 from cte
-ORDER by open_rate_pct DESC
+ORDER by open_rate_pct DESC;
 
 
 With cte as(SELECT
@@ -79,7 +79,7 @@ GROUP BY
 )
 SELECT campaign_type,subject_line_style,ctr_pct
 from cte
-ORDER by ctr_pct DESC
+ORDER by ctr_pct DESC;
 
 
 
@@ -98,7 +98,7 @@ GROUP BY
 )
 SELECT campaign_type,subject_line_style,ctor_pct
 from cte
-ORDER by ctor_pct DESC
+ORDER by ctor_pct DESC;
 
 
 
@@ -117,7 +117,7 @@ GROUP BY
 )
 SELECT campaign_type,subject_line_style,rev_per_email_delivered
 from cte
-ORDER by rev_per_email_delivered DESC
+ORDER by rev_per_email_delivered DESC;
 
 
 With cte as(SELECT
@@ -139,7 +139,7 @@ SELECT campaign_type,
 	ctr_pct ,  rank() over(order by ctr_pct DESC) as rank_ctr ,
 	ctor_pct ,  rank() over(order by ctor_pct DESC) as rank_ctor,
 	rev_per_email_delivered ,  rank() over(order by rev_per_email_delivered DESC) as rank_rev_per_email
-from cte
+from cte;
 
 
 -- Q3. How do audience segments compare? How well do re-engagement emails to lapsed subscribers work?
@@ -163,7 +163,7 @@ SELECT
 	ctor_pct ,  rank() over(order by ctor_pct DESC) as rank_ctor,
 	rev_per_email_delivered ,  rank() over(order by rev_per_email_delivered DESC) as rank_rev_per_email,
 	 unsubscribes_rate,  rank() over(order by unsubscribes_rate DESC) as rank_unsubscribes_rate
-from cte
+from cte;
 
 
 -- Q4. What day of the week and time of day produce the best open rates?
@@ -183,7 +183,7 @@ GROUP BY
 )
 SELECT day ,  rank() over(order by day DESC) as rank_day ,
 	hour ,  rank() over(order by open_rate_pct DESC) as rank_hour, open_rate_pct
-from cte
+from cte;
 
 
 --Q5. Does sending more emails in a week increase unsubscribes and lower engagement?
@@ -212,6 +212,6 @@ SELECT
     ROUND(AVG(weekly_revenue), 2) AS avg_weekly_revenue
 FROM cte
 GROUP BY campaigns_per_week
-ORDER BY campaigns_per_week
+ORDER BY campaigns_per_week;
 		
 
